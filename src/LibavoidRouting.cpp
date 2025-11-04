@@ -238,8 +238,8 @@ void addPort(vector<string> &tokens, vector<Avoid::ShapeConnectionPin*> &pins,
     double width = box.max.x - box.min.x;
     double height = box.max.y - box.min.y;
     // determine the pin's positions relative on the respective side
-    double relX = centerX / width;
-    double relY = centerY / height;
+    double relX = (centerX - box.min.x) / width;
+    double relY = (centerY - box.min.y) / height;
 
     // create the pin with proper setup
     if (side == PORT_SIDE_NORTH) {
